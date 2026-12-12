@@ -1,0 +1,12 @@
+﻿SYS_ID,NAME_PY,NAME_CH,NAME_FT,X_COORD,Y_COORD,PRES_LOC,TYPE_PY,TYPE_CH,LEV_RANK,BEG_YR,BEG_RULE,END_YR,END_RULE,DYN_PY,DYN_CH,LEV1_PY,LEV1_CH,LEV2_PY,LEV2_CH,NOTE_ID,OBJ_TYPE,GEO_ID,GEO_SRC,COMPILER,GEOCOMP,CHECKER,ENT_DATE
+32155,Taizhou Fu,台州府,台州府,121.120598,28.843132,今浙江临海市,Fu,府,3,1368,4,1911,5,Qingchao,清朝,Zhejiang,浙江,,,90533,POINT,40657,FROM_AC,钱林书,满志敏,,
+32159,Quzhou Fu,衢州府,衢州府,118.867645,28.956821,今浙江衢州市,Fu,府,3,1366,4,1911,5,Qingchao,清朝,Zhejiang,浙江,,,90534,POINT,40647,FROM_AC,钱林书,满志敏,,
+32160,Chuzhou Fu,处州府,處州府,119.913009,28.448732,今浙江丽水市治老城区,Fu,府,3,1360,3,1911,5,Qingchao,清朝,Zhejiang,浙江,,,90531,POINT,40603,FROM_FD,钱林书,满志敏,,
+32164,Yanzhou Fu,严州府,嚴州府,119.498856,29.544481,今浙江建德县东梅城镇,Fu,府,3,1362,4,1911,5,Qingchao,清朝,Zhejiang,浙江,,,90461,POINT,40803,FROM_AC,赵永复,满志敏,,
+32165,Jinhua Fu,金华府,金華府,119.649918,29.104712,今浙江金华市,Fu,府,3,1360,4,1911,5,Qingchao,清朝,Zhejiang,浙江,,,90535,POINT,40720,FROM_AC,赵永复,满志敏,,
+32185,Shaoxing Fu,绍兴府,紹興府,120.578262,30.004515,今浙江绍兴市,Fu,府,3,1367,5,1911,5,Qingchao,清朝,Zhejiang,浙江,,,90540,POINT,40763,FROM_AC,赵永复,满志敏,,
+32205,Ningpo Fu,宁波府,寧波府,121.542656,29.866316,今浙江宁波市,Fu,府,3,1381,4,1911,5,Qingchao,清朝,Zhejiang,浙江,,,90503,POINT,40743,FROM_AC,赵永复,满志敏,,
+32231,Wenzhou Fu,温州府,溫州府,120.653221,28.018291,今浙江温州市,Fu,府,3,1368,4,1911,5,Qingchao,清朝,Zhejiang,浙江,,,90532,POINT,40701,FROM_AC,钱林书,满志敏,,
+32337,Hangzhou Fu,杭州府,杭州府,120.168625,30.294125,今浙江杭州市,Fu,府,3,1366,5,1911,5,Qingchao,清朝,Zhejiang,浙江,,,90489,POINT,40081,FROM_AC,邹逸麟,满志敏,,
+32342,Huzhou Fu,湖州府,湖州府,120.099312,30.864964,今浙江湖州市,Fu,府,3,1366,5,1911,5,Qingchao,清朝,Zhejiang,浙江,,,90118,POINT,40128,FROM_AC,邹逸麟,满志敏,,
+32081,Jiaxing Fu,嘉兴府,嘉興府,120.753204,30.767469,今浙江嘉兴县,Fu,府,3,1366,5,1911,5,Qingchao,清朝,Zhejiang,浙江,,,90120,POINT,40058,FROM_AC,邹逸麟,满志敏,,

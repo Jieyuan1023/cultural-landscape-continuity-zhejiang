@@ -1,0 +1,13 @@
+{
+  "px_deg": 0.0002777777777777778,
+  "top_lat": 31.33,
+  "left_lon": 118.0,
+  "shape": [
+    15588,
+    18000
+  ],
+  "crs": "EPSG:4326",
+  "source": "ASTER GDEM 30m (地理空间数据云 gscloud.cn, UTM 重投影回 EPSG:4326)",
+  "tiles": "19 块 .img (N27-N31 x E118-E122, 缺海上/省界外 6 块)",
+  "cleaning": ">2500m 尖刺→NaN→内部空洞最近邻填充; 海洋/未覆盖=NaN"
+}

@@ -1,0 +1,7 @@
+# 复现包运行环境（Python ≥ 3.9）
+pandas>=1.5
+numpy>=1.23
+scipy>=1.9
+matplotlib>=3.6
+shapely>=1.8
+pyproj>=3.0

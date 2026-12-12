@@ -1,0 +1,6 @@
+﻿Dynasty,N,MeanNN_km,Expected_km,R,z,p,Pattern
+Tang & Song Dynasties,187,8.16,11.97,0.681,-8.33,0.0,显著集聚
+Yuan Dynasty,85,15.7,17.76,0.884,-2.04,0.0205,显著集聚
+Ming Dynasty,291,5.11,9.6,0.532,-15.27,0.0,显著集聚
+Qing Dynasty,561,3.33,6.91,0.482,-23.48,0.0,显著集聚
+All periods,1124,1.68,4.88,0.344,-42.1,0.0,显著集聚

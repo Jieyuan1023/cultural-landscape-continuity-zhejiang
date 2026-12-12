@@ -97,6 +97,5 @@ python run_all.py --skip-heavy # 跳过重模拟脚本（约 15 分钟）
 
 ## 6. 引用 / Citation
 
-> Cultural–geographical mechanisms of historical cultural landscapes under uncertain evidence: Evidence from traditional academies in Zhejiang, China（manuscript under review）。
+> Cultural-geographical mechanisms of historical cultural landscape continuity under uncertain evidence: Insights from traditional academies in Zhejiang, China（manuscript under review）。
 
-*Questions 

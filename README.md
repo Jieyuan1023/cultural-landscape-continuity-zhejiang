@@ -3,7 +3,6 @@
 
 # Reproduction Package: Cultural–geographical mechanisms of historical cultural landscapes under uncertain evidence — Evidence from traditional academies in Zhejiang, China
 
-本包复现论文的**全部计算生成的图（Fig.3–Fig.10）与统计表（Table 2、Table 3 及正文各模型表）**。所有分析代码逐字提取自作者的分析管线（依赖闭包自动剥离，未做人工改写），数据与论文口径一致。
 
 All computationally generated figures (Figs. 3–10) and statistical tables (Table 2, Table 3 and the in-text model tables) of the paper. Analysis code is extracted verbatim from the authors' pipeline; data follow the paper's calibers.
 
@@ -100,4 +99,4 @@ python run_all.py --skip-heavy # 跳过重模拟脚本（约 15 分钟）
 
 > Cultural–geographical mechanisms of historical cultural landscapes under uncertain evidence: Evidence from traditional academies in Zhejiang, China（manuscript under review）。
 
-*Questions / 问题反馈：请联系作者。*
+*Questions 

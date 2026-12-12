@@ -1,101 +1,251 @@
 # cultural-landscape-continuity-zhejiang
 
+## Reproduction Package
 
-# Reproduction Package: Cultural–geographical mechanisms of historical cultural landscapes under uncertain evidence — Evidence from traditional academies in Zhejiang, China
+**Cultural–geographical mechanisms of historical cultural landscape continuity under uncertain evidence: Insights from traditional academies in Zhejiang, China**
 
+This repository contains the data, analysis scripts, and computational outputs required to reproduce the computationally generated figures (Figs. 3–10), statistical tables (Tables 2 and 3), and regression results reported in the manuscript.
 
-All computationally generated figures (Figs. 3–10) and statistical tables (Table 2, Table 3 and the in-text model tables) of the paper. Analysis code is extracted verbatim from the authors' pipeline; data follow the paper's calibers.
+The analytical code was extracted directly from the authors' original computational pipeline. The datasets and analytical specifications follow those adopted in the manuscript.
 
 ---
 
-## 1. 运行方法 / Quick start
+## 1. Quick Start
+
+### 1.1 Environment Setup
+
+Python 3.9 or later is required.
+
+Install the required dependencies from the root directory:
 
 ```bash
-# 1) 准备环境（Python ≥ 3.9）
 pip install -r requirements.txt
+```
 
-# 2) 解压 DEM 伴随包（Fig.6 / Fig.9 / Fig.10 需要；约 4 GB，单独分发）
-#    将 data_dem.zip 解压到本包根目录，使 data/耦合数据/DEM/aster30_products/ 下出现 4 个 .npy
+### 1.2 DEM Data Preparation
 
-# 3) 一键复现 + 自动校验（全程约 25–60 分钟，Fig.10 与 Table 3 为重模拟，占大头）
+The supplementary digital elevation model (DEM) package is required to reproduce Figs. 6, 9, and 10.
+
+The DEM package (`data_dem.zip`, approximately 4 GB) is distributed separately.
+
+Extract `data_dem.zip` into the root directory of this reproduction package. After extraction, the following directory should contain four `.npy` files:
+
+```text
+data/耦合数据/DEM/aster30_products/
+```
+
+### 1.3 Reproduce All Results
+
+Run the following commands from the root directory:
+
+```bash
 cd code
-python run_all.py              # 全部
-python run_all.py --skip-heavy # 跳过重模拟脚本（约 15 分钟）
+
+# Run the complete reproduction pipeline
+python run_all.py
+
+# Skip computationally intensive simulations
+python run_all.py --skip-heavy
 ```
 
-`run_all.py` 跑完自动与论文基线数字逐项比对（约 40 项：NNI、Ripley 峰值、Moran's I、质心迁移、NB2/Mundlak 系数、三档口径稳健性、Table 3 抽查等），全部 PASS 即复现成功。
+The complete reproduction pipeline takes approximately 25–60 minutes, depending on hardware specifications. The simulations for Fig. 10 and Table 3 account for most of the computational time.
 
-也可以单独运行任意脚本，例如 `python fig05_cluster.py`。
+The `--skip-heavy` option reduces the estimated runtime to approximately 15 minutes.
 
-## 2. 论文图表与脚本对照 / Figure–script map
+### 1.4 Automatic Validation
 
-| 论文图表 | 脚本 | 核心函数 | 口径 |
+Upon completion, `run_all.py` automatically compares the reproduced results against the numerical benchmarks reported in the manuscript.
+
+Approximately 40 validation checks are performed, covering:
+
+- Nearest Neighbor Index (NNI)
+- Peak distances of Ripley's L function
+- Global Moran's I
+- Centroid migration distances
+- NB2 and Mundlak regression coefficients
+- Robustness across three evidence specifications
+- Selected numerical results from Table 3
+
+Successful reproduction is indicated when all validation checks return `PASS`.
+
+Individual scripts can also be executed independently. For example:
+
+```bash
+python fig05_cluster.py
+```
+
+---
+
+## 2. Figure–Script Mapping
+
+| Figure or table | Script | Core functions | Evidence specification |
 |---|---|---|---|
-| Fig.3 历史演化三联图 | `fig03_founding_lineage.py` | `fig_combined` | A+B+C (n=1124) |
-| Fig.4 空间格局九宫格（KDE＋县域冷热点＋SDE/质心迁移） | `fig04_spatial_pattern.py` | `compose_grid_B`（底层 `fig_kde_dynasty`／`moran_analysis`／`sde_analysis`） | A+B+C |
-| Fig.5 集聚程度与多尺度格局（NNI＋Ripley's L） | `fig05_cluster.py` | `nni_analysis`＋`ripley_analysis`（999 次 CSR 包络）＋`stack_figures` | A+B+C |
-| Fig.6 地理区位选择三联图 | `fig06_selection.py` | `univariate_analysis`→`dynasty_effect_spatial_robust`→`selection_composite_robust` | A+B（点位级口径） |
-| Fig.7 文化证据链 | `fig07_chain.py` | `fig_chain_322` | A+B+C |
-| Fig.8 转换期关联与创建主体 | `fig08_mechanism.py` | `fig_chain_322_sup` | A+B+C |
-| Fig.9 新增书院邻近关系（条件 Logit） | `fig09_proximity.py` | `fig_main_323` | A+B+C／A+B／A |
-| Fig.10 不确定性检验（位置扰动＋口径错分＋随机删除） | `fig10_uncertainty.py` | `conclusion_sim_33`→`robustness_analysis` | 三档 |
-| Table 2 全局 Moran's I | 见 `fig04` 产物 `tab04_moran_global.csv` | `moran_analysis`（4999 次置换） | A+B+C，71 县 |
-| Table 3 口径敏感性汇总 | `tab05_table3_sensitivity.py` | 上述各函数三档重算 | A／A+B／A+B+C |
-| 表（M0–M2 嵌套主模型） | `tab01_nb2_nested.py` | `geo_baseline_322` | A+B+C |
-| 表（Mundlak 分解） | `tab02_mundlak.py` | `mech_longterm_323` | A+B+C |
-| 表（三档口径 Mundlak 稳健性） | `tab03_mundlak_calibers.py` | 同上模型族 | A／A+B／A+B+C |
-| 表（人口控制对照） | `tab04_population_control.py` | 开关关/开各一次 | A+B+C |
+| Fig. 3. Historical evolution of traditional academies | `fig03_founding_lineage.py` | `fig_combined` | A+B+C (n = 1,124) |
+| Fig. 4. Spatial patterns, kernel density estimation, county-level hot and cold spots, standard deviational ellipses, and centroid migration | `fig04_spatial_pattern.py` | `compose_grid_B`, based on `fig_kde_dynasty`, `moran_analysis`, and `sde_analysis` | A+B+C |
+| Fig. 5. Spatial clustering and multiscale patterns | `fig05_cluster.py` | `nni_analysis`, `ripley_analysis` (999 CSR simulations), and `stack_figures` | A+B+C |
+| Fig. 6. Geographical site selection | `fig06_selection.py` | `univariate_analysis` → `dynasty_effect_spatial_robust` → `selection_composite_robust` | A+B (point-level analysis) |
+| Fig. 7. Historical cultural accumulation and academy establishment | `fig07_chain.py` | `fig_chain_322` | A+B+C |
+| Fig. 8. Transitional-period associations and founding agents | `fig08_mechanism.py` | `fig_chain_322_sup` | A+B+C |
+| Fig. 9. Spatial proximity of newly established academies (conditional logistic regression) | `fig09_proximity.py` | `fig_main_323` | A+B+C / A+B / A |
+| Fig. 10. Uncertainty analysis, including positional perturbation, evidence-grade misclassification, and random record deletion | `fig10_uncertainty.py` | `conclusion_sim_33` → `robustness_analysis` | All three specifications |
+| Table 2. Global Moran's I | `tab04_moran_global.csv`, generated by `fig04_spatial_pattern.py` | `moran_analysis` (4,999 permutations) | A+B+C, 71 counties |
+| Table 3. Sensitivity analysis across evidence specifications | `tab05_table3_sensitivity.py` | Recalculation of the corresponding analyses under all three specifications | A / A+B / A+B+C |
+| Nested regression models (M0–M2) | `tab01_nb2_nested.py` | `geo_baseline_322` | A+B+C |
+| Mundlak decomposition | `tab02_mundlak.py` | `mech_longterm_323` | A+B+C |
+| Mundlak robustness across evidence specifications | `tab03_mundlak_calibers.py` | Same model family as above | A / A+B / A+B+C |
+| Sensitivity analysis with population controls | `tab04_population_control.py` | Model estimation with and without population controls | A+B+C |
 
-**非代码生成的图表**：Fig.1（研究区区位图）、Fig.11（运河分布图）为 ArcGIS 制图；Fig.2（技术路线图）、Fig.12（机制框架图）为手工绘制；Table 1（数据集汇总）为手工整理。这些内容不属于计算复现范围，论文附件中单独提供。
+### 2.1 Figures and Tables Outside the Computational Pipeline
 
-**组件脚本（可选）**：`comp_kde.py`、`comp_moran_gistar.py`、`comp_nni.py`、`comp_ripley.py`、`comp_sde.py` 分别单独生成 Fig.4/Fig.5 的各组件子图，便于检查，不影响主流程。
+The following figures and tables were prepared independently of the computational pipeline:
 
-## 3. 目录结构 / Structure
+- **Fig. 1:** Study area and geographical location, prepared using ArcGIS.
+- **Fig. 2:** Analytical framework, prepared manually.
+- **Fig. 11:** Spatial relationship between traditional academies and the canal network, prepared using ArcGIS.
+- **Fig. 12:** Conceptual framework of cultural–geographical mechanisms and conservation planning, prepared manually.
+- **Table 1:** Overview of datasets and preprocessing procedures, compiled manually.
 
-```
+These materials are provided separately in the accompanying manuscript materials.
+
+### 2.2 Optional Component Scripts
+
+The following scripts independently generate individual panels of Figs. 4 and 5 for inspection and verification:
+
+- `comp_kde.py`
+- `comp_moran_gistar.py`
+- `comp_nni.py`
+- `comp_ripley.py`
+- `comp_sde.py`
+
+These optional scripts do not affect the main reproduction pipeline.
+
+---
+
+## 3. Repository Structure
+
+```text
 复现包_浙江书院/
-├── README.md / requirements.txt
+├── README.md
+├── requirements.txt
 ├── code/
-│   ├── shuyuan_core.py          核心库（分析管线逐字剥离，78 函数 + 常量）
-│   ├── fig03_…fig10_*.py        一图一脚本
-│   ├── tab01_…tab05_*.py        配套统计表
-│   ├── comp_*.py                组件子图脚本（可选）
-│   └── run_all.py               一键运行＋数字校验
-├── data/                        目录结构镜像分析管线 数据/，保证代码零改动
-│   ├── 书院数据/01_主数据/          名录定位分级（A/B/C/D）、创建主体人工校订
+│   ├── shuyuan_core.py           # Core analytical library (78 functions and constants)
+│   ├── fig03_…fig10_*.py         # Figure-specific scripts
+│   ├── tab01_…tab05_*.py         # Statistical table scripts
+│   ├── comp_*.py                 # Optional component scripts
+│   └── run_all.py                # Automated execution and numerical validation
+├── data/
+│   ├── 书院数据/
+│   │   └── 01_主数据/             # Academy inventory, evidence grades, and founding agents
 │   └── 耦合数据/
-│       ├── 分析总表/                点位因子表、县域因子表（含府人口）、背景池缓存
-│       ├── CHGIS/                  历代县治、1820 府治、1820 河流、明代驿路
-│       ├── RQ1格局/ 行政边界/ 古道/ 水系/ 传统村落/
-│       └── DEM/aster30_products/   （仅 meta.json；4 个 .npy 在伴随包 data_dem.zip）
-└── output/                      运行产物（已含一次完整运行的结果供对照）
+│       ├── 分析总表/               # Point-level and county-level variables and cached background samples
+│       ├── CHGIS/                 # Historical administrative seats, rivers, and postal routes
+│       ├── RQ1格局/                # Spatial pattern analysis
+│       ├── 行政边界/               # Administrative boundaries
+│       ├── 古道/                   # Historical roads
+│       ├── 水系/                   # River networks
+│       ├── 传统村落/               # Traditional villages
+│       └── DEM/aster30_products/  # DEM metadata and supplementary raster arrays
+└── output/                       # Computational outputs and reference results
 ```
 
-## 4. 数据来源说明 / Data provenance
+The directory structure mirrors the original analytical pipeline to ensure compatibility without modifying the source code.
 
-本包含**作者加工后的衍生数据**；原始第三方数据出处：
+The original Chinese directory names have been retained to preserve file-path consistency.
 
-| 数据 | 来源 |
+The `output/` directory includes the results of a complete reference run for comparison and verification.
+
+The DEM directory contains only `meta.json` in the main package. The four `.npy` files are distributed separately in `data_dem.zip`.
+
+---
+
+## 4. Data Provenance
+
+This repository contains **derived datasets processed by the authors**. The original third-party data sources and preprocessing procedures are summarized below.
+
+| Dataset | Source and processing |
 |---|---|
-| 书院名录与定位分级 | 浙江省地方志、教育志等，作者整理考证（A/B/C/D 分级） |
-| 创建主体标注 | 名录文本关键词初分＋人工核查（纪念类、寺院类逐条校订） |
-| 历史县治/府治点位、1820 河流、明代驿路 | CHGIS（复旦大学中国历史地理信息系统）|
-| 县级人口（府级分朝代） | 曹树基《中国人口史》体系重构 |
-| 传统村落 | 住建部等六批中国传统村落名录（701 村，作者地理编码） |
-| DEM | ASTER GDEM 30 m（NASA/METI） |
-| 古道 | OpenStreetMap 历史道路要素整理 |
-| 现代水系 | 公开地理数据 |
+| Academy inventory and geolocation evidence grades | Compiled and cross-verified by the authors using Zhejiang local gazetteers, educational gazetteers, and other historical documents. Records were classified into evidence grades A, B, C, and D. |
+| Founding agents | Preliminary keyword-based classification of historical records followed by manual verification, including record-by-record examination of commemorative and monastery-related academies. |
+| Historical county and prefectural seats, river networks in 1820, and Ming dynasty postal routes | China Historical Geographic Information System (CHGIS), Fudan University. |
+| Historical population | Reconstructed from Cao Shuji's *History of Chinese Population*, using dynasty-specific prefectural population estimates. |
+| Traditional villages | The first six batches of the national inventories of Traditional Chinese Villages, released by the Ministry of Housing and Urban-Rural Development and other government agencies. A total of 701 villages were geocoded by the authors. |
+| Digital elevation model (DEM) | ASTER Global Digital Elevation Model (ASTER GDEM), 30 m spatial resolution, NASA/METI. |
+| Historical roads | Historical road features compiled from OpenStreetMap. |
+| Modern river networks | Publicly available geographical datasets. |
 
-坐标系 WGS84；距离在高斯-克吕格米制投影（km）下计算。
+### Coordinate Reference System
 
-## 5. 口径与开关
+Geographical coordinates are recorded in WGS 84.
 
-- **证据口径**：格局类图（Fig.3–5、7–10）用 A+B+C（n=1124）；点位地理变量（Fig.6）用 A+B（C 级仅县级归属，不提取点位变量，与论文方法节一致）。
-- **县域单元**：全部县域级分析基于 71 个历史县域单元（县级行政界线整合口径）。
-- **人口控制开关**：`shuyuan_core.set_population_control(True/False)`，默认关闭＝论文基线；`tab04` 给出关/开对照（开启后 n=275）。
-- **Fig.10 缓存**：首次运行后将模拟结果缓存至 `output/_sim33_cache_71.pkl`，再次运行秒出；删除缓存可完全重跑。
+Projected distance measurements were calculated using a Gauss–Krüger projection and converted to kilometres (km).
 
-## 6. 引用 / Citation
+---
 
-> Cultural-geographical mechanisms of historical cultural landscape continuity under uncertain evidence: Insights from traditional academies in Zhejiang, China（manuscript under review）。
+## 5. Analytical Specifications and Configuration
 
+### 5.1 Geolocation Evidence Grades
+
+The academy inventory is classified into four evidence grades according to the availability and spatial precision of historical location information.
+
+| Grade | Description |
+|---|---|
+| A | Identifiable historical sites or locations supported by explicit geographical evidence |
+| B | Locations reconstructed from village names, relative directions, and historical geographical references |
+| C | Locations inferred from county-level place names or historical county seats |
+| D | Records with only prefecture-level location information, excluded from the main spatial analyses |
+
+Three nested evidence specifications are used:
+
+- **A:** High-precision records only.
+- **A+B:** Records with site-level or village-level location evidence.
+- **A+B+C:** All records retained for the main analysis (n = 1,124).
+
+The baseline analyses for Figs. 3–5 and 7–10 use the A+B+C specification, with additional evidence specifications included where applicable.
+
+The point-level geographical analysis in Fig. 6 uses the A+B specification. Grade C records are excluded from this analysis because their geographical evidence supports county-level identification only.
+
+### 5.2 County-Level Spatial Units
+
+All county-level analyses are based on 71 harmonized historical county units, following the administrative boundary aggregation procedure described in the manuscript.
+
+### 5.3 Population Controls
+
+Population controls can be enabled or disabled using the following configuration:
+
+```python
+import shuyuan_core
+
+# Baseline specification used in the manuscript
+shuyuan_core.set_population_control(False)
+
+# Alternative specification with population controls
+shuyuan_core.set_population_control(True)
+```
+
+Population controls are disabled by default.
+
+The script `tab04_population_control.py` compares the results obtained with and without population controls.
+
+The specification including population controls contains 275 observations.
+
+### 5.4 Simulation Cache
+
+The simulation results for Fig. 10 are cached after the first execution in the following file:
+
+```text
+output/_sim33_cache_71.pkl
+```
+
+Subsequent executions reuse the cached results to reduce computational time.
+
+To rerun the simulations from scratch, delete the cache file before executing the reproduction pipeline.
+
+---
+
+## 6. Citation
+
+If you use the data, code, or analytical procedures provided in this repository, please cite the associated manuscript:
+
+> Cultural–geographical mechanisms of historical cultural landscape continuity under uncertain evidence: Insights from traditional academies in Zhejiang, China. Manuscript under review.
+
+The full bibliographic information and DOI will be updated upon publication.
